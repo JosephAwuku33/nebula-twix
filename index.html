@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nebula Flux - Simulation</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <canvas id="gameCanvas"></canvas>
+
+    <!-- UI Layer -->
+    <div id="ui-layer">
+        <div class="top-bar">
+            <div class="header">
+                <h1>Nebula Flux</h1>
+                <div class="hud-label">Combat Simulation v3.0</div>
+            </div>
+            <div class="score-box">
+                <div class="hud-label">Score</div>
+                <div class="hud-value" id="score-display">000000</div>
+            </div>
+        </div>
+
+        <div class="log-console" id="system-log">
+            <!-- Logs injected via JS -->
+        </div>
+
+        <div class="bottom-bar">
+            <div class="weapon-systems">
+                <div class="weapon-card active" id="wpn-0">
+                    <span class="key-hint">1</span>
+                    <div class="wpn-title" style="color:var(--neon-green)">RAPID</div>
+                    <div class="wpn-desc">High Rate of Fire</div>
+                </div>
+                <div class="weapon-card" id="wpn-1">
+                    <span class="key-hint">2</span>
+                    <div class="wpn-title" style="color:var(--neon-pink)">SCATTER</div>
+                    <div class="wpn-desc">Wide Area Control</div>
+                </div>
+                <div class="weapon-card" id="wpn-2">
+                    <span class="key-hint">3</span>
+                    <div class="wpn-title" style="color:var(--neon-blue)">RAILGUN</div>
+                    <div class="wpn-desc">Pierce / High DMG</div>
+                </div>
+            </div>
+
+            <div class="status-modules">
+                <div>
+                    <div class="status-row">
+                        <span class="hud-label">Hull Integrity</span>
+                        <span class="hud-label" id="hp-text">100%</span>
+                    </div>
+                    <div class="bar-container">
+                        <div class="bar-fill" id="health-bar"></div>
+                    </div>
+                </div>
+                <div>
+                    <div class="status-row">
+                        <span class="hud-label">Chronos Flux (SHIFT)</span>
+                        <span class="hud-label" id="flux-text">READY</span>
+                    </div>
+                    <div class="bar-container">
+                        <div class="bar-fill" id="flux-bar"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Screens -->
+    <div id="start-screen" class="screen">
+        <h1 class="title-large">NEBULA FLUX</h1>
+        <p class="instructions">
+            Pilot the prototype. Use <span class="highlight-blue">WASD</span> to thrust.<br>
+            Aim with <span class="highlight-blue">MOUSE</span>. Shoot with <span class="highlight-blue">L-CLICK</span>.<br>
+            Switch weapons with <span class="highlight-blue">1, 2, 3</span>.<br>
+            Hold <span class="highlight-green">SHIFT</span> for Chronos Dilation.
+        </p>
+        <button class="btn" id="start-btn">Initialize System</button>
+    </div>
+
+    <div id="game-over-screen" class="screen hidden">
+        <h1 class="title-large error">CRITICAL FAILURE</h1>
+        <p>Simulation Terminated.</p>
+        <div class="hud-value" id="final-score">0</div>
+        <button class="btn" id="restart-btn">Reboot System</button>
+    </div>
+
+    <!-- Main Entry Point -->
+    <script type="module" src="js/main.js"></script>
+</body>
+</html>
