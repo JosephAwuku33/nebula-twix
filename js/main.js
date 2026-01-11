@@ -69,7 +69,6 @@ function spawnParticles(x, y, color, count, speed) {
 }
 
 // --- Core Loop ---
-
 function init() {
     player = new Player(canvas.width, canvas.height, log);
     projectiles = [];
@@ -89,7 +88,6 @@ function init() {
 
 function update() {
     if (!gameActive) return;
-
     // 1. Clear & Shake
     if (screenShake > 0) {
         const rx = (Math.random() - 0.5) * screenShake;
@@ -211,4 +209,5 @@ document.getElementById('start-btn').addEventListener('click', () => {
 document.getElementById('restart-btn').addEventListener('click', () => {
     gameOverScreen.classList.add('hidden');
     init();
+
 });
